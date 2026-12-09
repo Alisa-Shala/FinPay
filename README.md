@@ -2,77 +2,101 @@
 
 
 
-FinPay is a full-stack payment management application designed to simulate core payment operations between merchants and customers.
+A full-stack payment management application built with ASP.NET Core, React, Entity Framework Core, and MySQL.
 
 
 
-The project demonstrates backend development, REST API design, database management, data validation, and frontend integration using modern technologies.
+FinPay demonstrates how merchants and payment operations can be managed through a RESTful API and a modern web application. It focuses on merchant management, payment creation, business rules, server-side validation, and relational data persistence.
 
 
 
-\## Features
+\## Key Features
 
 
 
-\- Merchant management
+\### Merchant Management
 
-\- Payment creation and management
+\- Create and retrieve merchants.
 
-\- Payment status tracking
+\- Merchant email validation.
 
-\- Input validation using DTOs
+\- Track merchant verification status.
 
-\- Relational database management
+\- Manage merchant activation status.
 
-\- RESTful API endpoints
-
-\- Interactive API documentation with Swagger
-
-\- React-based frontend
+\- Validate merchant eligibility before payment creation.
 
 
 
-\## Tech Stack
+\### Payment Management
+
+\- Create payments.
+
+\- Retrieve all payments.
+
+\- Retrieve individual payments by ID.
+
+\- Automatically generate unique payment references.
+
+\- Assign an initial Pending status to new payments.
+
+\- Validate payment amounts and currencies.
+
+\- Associate payments with merchants.
 
 
 
-\*\*Backend\*\*
+\### Payment Validation
 
-\- C#
+\- Prevent payments for non-existent merchants.
 
-\- .NET 9
+\- Prevent payments from inactive merchants.
 
-\- ASP.NET Core Web API
+\- Prevent payments from unverified merchants.
 
-\- Entity Framework Core
+\- Validate payment amounts.
 
-
-
-\*\*Database\*\*
-
-\- MySQL 8
-
-\- Pomelo.EntityFrameworkCore.MySql
+\- Support EUR, USD, and GBP currencies.
 
 
 
-\*\*Frontend\*\*
-
-\- React
-
-\- Vite
-
-\- JavaScript
+\## Technology Stack
 
 
 
-\*\*Tools\*\*
+| Category | Technologies |
 
-\- Visual Studio / VS Code
+|---|---|
 
-\- Swagger / OpenAPI
+| Backend | C#, ASP.NET Core, .NET 9 |
 
-\- Git \& GitHub
+| API | RESTful API, Swagger / OpenAPI |
+
+| ORM | Entity Framework Core |
+
+| Database | MySQL 8 |
+
+| Frontend | React, Vite, JavaScript |
+
+| Version Control | Git, GitHub |
+
+
+
+\## Project Architecture
+
+
+
+FinPay follows a separated frontend and backend architecture.
+
+
+
+\- \*\*FinPay.Api:\*\* ASP.NET Core Web API responsible for API endpoints, business logic, validation, and database operations.
+
+\- \*\*finpay-frontend:\*\* React application providing the frontend interface.
+
+\- \*\*MySQL:\*\* Relational database used for persistent data storage.
+
+\- \*\*Entity Framework Core:\*\* ORM used for database access and migrations.
 
 
 
@@ -122,179 +146,9 @@ FinPay/
 
 
 
-\## Getting Started
+\## Database Design
 
 
 
-\### Prerequisites
-
-
-
-\- .NET 9 SDK
-
-\- MySQL 8
-
-\- Node.js and npm
-
-
-
-\### 1. Clone the repository
-
-
-
-```bash
-
-git clone https://github.com/Alisa-Shala/FinPay.git
-
-cd FinPay
-
-```
-
-
-
-\### 2. Configure the database
-
-
-
-Create a MySQL database named `finpaydb`.
-
-
-
-Configure the connection string using .NET User Secrets:
-
-
-
-```powershell
-
-dotnet user-secrets set "ConnectionStrings:DefaultConnection" "Server=localhost;Port=3306;Database=finpaydb;User=YOUR\_USER;Password=YOUR\_PASSWORD;" --project .\\FinPay.Api
-
-```
-
-
-
-Replace the database credentials with your own local MySQL credentials.
-
-
-
-\### 3. Apply database migrations
-
-
-
-```powershell
-
-dotnet ef database update --project .\\FinPay.Api
-
-```
-
-
-
-\### 4. Run the backend
-
-
-
-```powershell
-
-dotnet run --project .\\FinPay.Api
-
-```
-
-
-
-\### 5. Access Swagger
-
-
-
-Open the local Swagger URL displayed in the terminal.
-
-
-
-Example:
-
-
-
-`http://localhost:5186/swagger`
-
-
-
-\### 6. Run the frontend
-
-
-
-Open another terminal:
-
-
-
-```bash
-
-cd finpay-frontend
-
-npm install
-
-npm run dev
-
-```
-
-
-
-Open the local frontend URL displayed by Vite.
-
-
-
-\## API Overview
-
-
-
-The application provides REST API endpoints for managing merchants and payments.
-
-
-
-Main resources:
-
-
-
-\- Merchants
-
-\- Payments
-
-
-
-API requests and responses can be explored and tested through Swagger UI.
-
-
-
-\## Database
-
-
-
-FinPay uses MySQL with Entity Framework Core for data persistence and database migrations.
-
-
-
-Main tables:
-
-
-
-\- `merchants`
-
-\- `payments`
-
-
-
-\## Purpose
-
-
-
-This project was developed to demonstrate practical full-stack software engineering skills, including API development, relational database design, backend validation, and frontend integration.
-
-
-
-\## Author
-
-
-
-\*\*Alisa Shala\*\*
-
-
-
-GitHub: \[Alisa-Shala](https://github.com/Alisa-Shala)
+FinPay uses MySQL with Entity Framework Core for data persistence
 
