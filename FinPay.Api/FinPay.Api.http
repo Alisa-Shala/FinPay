@@ -1,0 +1,6 @@
+@FinPay.Api_HostAddress = http://localhost:5186
+
+GET {{FinPay.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
